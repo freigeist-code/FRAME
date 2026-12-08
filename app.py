@@ -708,15 +708,13 @@ with gr.Blocks(
     lines=8,
     max_lines=20,
 )
-    with gr.Row(elem_id="fr-action-row"):
-        summary_out = gr.HTML(
-            value=(
-                f"<div style='{_M}font-style:italic;font-size:13px;padding:6px 0;'>"
-                "Enter text above and click Analyze.</div>"
-            )
+    analyze_btn = gr.Button("Analyze", variant="primary")
+    summary_out = gr.HTML(
+        value=(
+            f"<div style='{_M}font-style:italic;font-size:13px;padding:4px 0;'>"
+            "Enter text above and click Analyze.</div>"
         )
-        with gr.Column(scale=0, min_width=120):
-            analyze_btn = gr.Button("Analyze", variant="primary")
+    )
 
     with gr.Tabs():
         with gr.Tab("Rhetorical Techniques (L1)"):
